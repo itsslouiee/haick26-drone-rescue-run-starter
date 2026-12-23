@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">How we taught a drone to deliver medical supplies on its own</title>
+<desc id="d">The official Python simulator is ported to fast C. The drone practices in it by trial and error (PPO reinforcement learning). The best saved version is picked on 30 validation maps. The resulting neural network chooses the next delivery point, then how to fly there, and is submitted as agent.py and policy.pt.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#5000ff"/><stop offset=".5" stop-color="#4a45ff"/><stop offset="1" stop-color="#5199ff"/></linearGradient><radialGradient id="orb"><stop offset=".7" stop-color="#4e00ee" stop-opacity=".5"/><stop offset=".93" stop-color="#56c8ff" stop-opacity=".55"/><stop offset="1" stop-color="#56c8ff" stop-opacity="0"/></radialGradient><linearGradient id="px" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb800"/><stop offset=".45" stop-color="#ffee1f"/><stop offset="1" stop-color="#8df58a"/></linearGradient><filter id="gl" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#fff}
+.t{font-size:15px}
+.h{font-size:18px;font-weight:700}
+.s{fill:#d3dbff}
+.n{font-size:14px;font-weight:700;text-anchor:middle;fill:#1b0a78}
+.m{text-anchor:middle}
+.b{font-weight:600}
+.c{fill:#7df6ff}.v{fill:#ffe23d}.g{fill:#c9f73a}
+.p{fill:#1f0c96;fill-opacity:.8;stroke:#a9b8ff;stroke-opacity:.6;stroke-width:1.5}
+.i{fill:#2f17b8;stroke:#7d8aff;stroke-width:1.5}
+.a{fill:none;stroke:#fff;stroke-width:1.5;marker-end:url(#ah)}
+.hl{fill:none;stroke-width:2.5;opacity:0;animation:hl 12s ease-in-out infinite}
+.k{stroke:#7df6ff}.w{stroke:#ffe23d}.e{stroke:#c9f73a}
+.long{animation-name:long}
+.node{animation:node 4s ease-in-out infinite}
+.dot{opacity:0;animation:mv 12s linear infinite}
+.elbow{animation-name:elbow}
+.loop{animation:loop 4s linear infinite}
+@keyframes hl{0%,15%,100%{opacity:0}4%,10%{opacity:1}}
+@keyframes long{0%,34%,100%{opacity:0}4%,29%{opacity:1}}
+@keyframes node{0%,32%,100%{opacity:0}10%,20%{opacity:1}}
+@keyframes mv{0%{opacity:0;transform:translate(0,0)}1%,5%{opacity:1}6%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes elbow{0%{opacity:0;transform:translate(0,0)}.6%{opacity:1;transform:translate(0,24px)}8%{opacity:1;transform:translate(-515px,24px)}8.6%,100%{opacity:0;transform:translate(-515px,44px)}}
+@keyframes loop{0%,100%{transform:translate(0,0)}32%{transform:translate(214px,0)}50%{transform:translate(214px,100px)}82%{transform:translate(0,100px)}}
+@media (prefers-reduced-motion:reduce){.hl,.dot,.loop{animation:none}}
+</style>
+<clipPath id="cl"><rect width="1200" height="750" rx="12"/></clipPath><g clip-path="url(#cl)"><rect width="1200" height="750" fill="url(#bg)"/><circle cx="640" cy="390" r="330" fill="url(#orb)"/>
+<path d="M1092 0h18v18h-18zM1110 0h18v18h-18zM1128 0h18v18h-18zM1146 0h18v18h-18zM1164 0h18v18h-18zM1182 0h18v18h-18zM1110 18h18v18h-18zM1128 18h18v18h-18zM1146 18h18v18h-18zM1164 18h18v18h-18zM1182 18h18v18h-18zM1128 36h18v18h-18zM1146 36h18v18h-18zM1164 36h18v18h-18zM1182 36h18v18h-18zM1164 54h18v18h-18zM1182 54h18v18h-18zM1182 72h18v18h-18z" fill="url(#px)" filter="url(#gl)" opacity=".55"/><path d="M1092 0h18v18h-18zM1110 0h18v18h-18zM1128 0h18v18h-18zM1146 0h18v18h-18zM1164 0h18v18h-18zM1182 0h18v18h-18zM1110 18h18v18h-18zM1128 18h18v18h-18zM1146 18h18v18h-18zM1164 18h18v18h-18zM1182 18h18v18h-18zM1128 36h18v18h-18zM1146 36h18v18h-18zM1164 36h18v18h-18zM1182 36h18v18h-18zM1164 54h18v18h-18zM1182 54h18v18h-18zM1182 72h18v18h-18z" fill="url(#px)" shape-rendering="crispEdges"/>
+<path d="M1182 660h18v18h-18zM1146 678h18v18h-18zM1164 678h18v18h-18zM1182 678h18v18h-18zM1092 696h18v18h-18zM1110 696h18v18h-18zM1128 696h18v18h-18zM1146 696h18v18h-18zM1164 696h18v18h-18zM1182 696h18v18h-18zM1038 714h18v18h-18zM1056 714h18v18h-18zM1074 714h18v18h-18zM1092 714h18v18h-18zM1110 714h18v18h-18zM1128 714h18v18h-18zM1146 714h18v18h-18zM1164 714h18v18h-18zM1182 714h18v18h-18zM1002 732h18v18h-18zM1020 732h18v18h-18zM1038 732h18v18h-18zM1056 732h18v18h-18zM1074 732h18v18h-18zM1092 732h18v18h-18zM1110 732h18v18h-18zM1128 732h18v18h-18zM1146 732h18v18h-18zM1164 732h18v18h-18zM1182 732h18v18h-18z" fill="url(#px)" filter="url(#gl)" opacity=".55"/><path d="M1182 660h18v18h-18zM1146 678h18v18h-18zM1164 678h18v18h-18zM1182 678h18v18h-18zM1092 696h18v18h-18zM1110 696h18v18h-18zM1128 696h18v18h-18zM1146 696h18v18h-18zM1164 696h18v18h-18zM1182 696h18v18h-18zM1038 714h18v18h-18zM1056 714h18v18h-18zM1074 714h18v18h-18zM1092 714h18v18h-18zM1110 714h18v18h-18zM1128 714h18v18h-18zM1146 714h18v18h-18zM1164 714h18v18h-18zM1182 714h18v18h-18zM1002 732h18v18h-18zM1020 732h18v18h-18zM1038 732h18v18h-18zM1056 732h18v18h-18zM1074 732h18v18h-18zM1092 732h18v18h-18zM1110 732h18v18h-18zM1128 732h18v18h-18zM1146 732h18v18h-18zM1164 732h18v18h-18zM1182 732h18v18h-18z" fill="url(#px)" shape-rendering="crispEdges"/>
+</g>
+<path d="M838 21l9 4.95l-9 4.95l-9-4.95z" fill="#ffe23d"/><path d="M829 25.95l9 4.95v9l-9-4.95z" fill="#35d6ff"/><path d="M847 25.95l-9 4.95v9l9-4.95z" fill="#2a4bff"/>
+<path d="M1070 505l11 6.05l-11 6.05l-11-6.05z" fill="#ffe23d"/><path d="M1059 511.05l11 6.05v11l-11-6.05z" fill="#35d6ff"/><path d="M1081 511.05l-11 6.05v11l11-6.05z" fill="#2a4bff"/>
+<path d="M706 713l9 4.95l-9 4.95l-9-4.95z" fill="#ffe23d"/><path d="M697 717.95l9 4.95v9l-9-4.95z" fill="#35d6ff"/><path d="M715 717.95l-9 4.95v9l9-4.95z" fill="#2a4bff"/>
+<path d="M1142 522l6 3.3l-6 3.3l-6-3.3z" fill="#ffe23d"/><path d="M1136 525.3l6 3.3v6l-6-3.3z" fill="#35d6ff"/><path d="M1148 525.3l-6 3.3v6l6-3.3z" fill="#2a4bff"/>
+<rect x="874" y="20" width="206" height="34" rx="17" fill="#ffe23d"/>
+<text class="m" x="977" y="43" style="font-size:15px;font-weight:700;fill:#1b0a78">HAICK 26 · Rescue Run</text>
+<text x="30" y="38" style="font-size:25px;font-weight:800">How we taught a drone to deliver medical supplies on its own</text>
+<text class="s" x="30" y="64">Reinforcement learning (RL) = learning by trial and error: the drone tries something, gets a score, and adjusts.</text>
+
+<!-- connectors -->
+<path class="a" d="M390 133H529"/>
+<path class="a" d="M650 184V213"/>
+<path class="a" d="M810 342H869"/>
+<path class="a" d="M1020 470V494H505V521"/>
+<path class="a" d="M290 552H339"/>
+<path class="a" d="M290 624H339"/>
+<path class="a" d="M290 696H339"/>
+<path class="a" d="M670 624H729"/>
+<text class="m b" x="459" y="122">ported to C</text>
+
+<!-- 1 -->
+<rect class="p" x="30" y="82" width="360" height="102" rx="10"/>
+<rect class="hl k" style="animation-delay:0s" x="30" y="82" width="360" height="102" rx="10"/>
+<circle cx="58" cy="109" r="12" fill="#7df6ff"/>
+<text class="n" x="58" y="114">1</text>
+<text class="h" x="80" y="115">Official simulator</text>
+<text class="t" x="80" y="143">A virtual world to practice in (Python)</text>
+<text class="s t" x="80" y="167">~100 steps/s: too slow for RL</text>
+
+<!-- 2 -->
+<rect class="p" x="530" y="82" width="640" height="102" rx="10"/>
+<rect class="hl k" style="animation-delay:1.3s" x="530" y="82" width="640" height="102" rx="10"/>
+<circle cx="558" cy="109" r="12" fill="#7df6ff"/>
+<text class="n" x="558" y="114">2</text>
+<text class="h" x="580" y="115">Fast C simulator <tspan class="s" font-weight="400">(same world, much faster)</tspan></text>
+<text class="t" x="580" y="138">270k–450k steps/s per core</text>
+<rect x="578" y="148" width="520" height="28" rx="14" fill="#c9f73a" fill-opacity=".14" stroke="#c9f73a" stroke-opacity=".7"/><circle cx="594" cy="162" r="9" fill="#c9f73a"/><path d="M590 162l3 3l5.5-6" fill="none" stroke="#1b0a78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="t" x="612" y="167">Checked step by step against the official one, 0 difference</text>
+
+<!-- 3 -->
+<rect class="p" x="30" y="214" width="780" height="256" rx="10"/>
+<rect class="hl long w" style="animation-delay:2.9s" x="30" y="214" width="780" height="256" rx="10"/>
+<circle cx="58" cy="241" r="12" fill="#ffe23d"/>
+<text class="n" x="58" y="246">3</text>
+<text class="h" x="80" y="247">Practice by trial and error</text>
+<text class="s t" x="80" y="270">Trained with PPO, an RL method that improves the network in small, safe steps (on Kaggle CPU)</text>
+<path class="a" d="M212 319H261"/>
+<path class="a" d="M344 348V389"/>
+<path class="a" d="M262 419H213"/>
+<path class="a" d="M130 390V349"/>
+<circle class="loop" cx="130" cy="319" r="5" fill="#ffe23d"/>
+<rect class="i" x="48" y="290" width="164" height="58" rx="8"/>
+<rect class="hl node w" style="animation-delay:3.5s" x="48" y="290" width="164" height="58" rx="8"/>
+<text class="m b" x="130" y="315">Simulator</text>
+<text class="m s" x="130" y="335" style="font-size:14px">shows the situation</text>
+<rect class="i" x="262" y="290" width="164" height="58" rx="8"/>
+<rect class="hl node w" style="animation-delay:0.8s" x="262" y="290" width="164" height="58" rx="8"/>
+<text class="m b" x="344" y="315">Drone acts</text>
+<text class="m s" x="344" y="335" style="font-size:14px">tries a move</text>
+<rect class="i" x="262" y="390" width="164" height="58" rx="8"/>
+<rect class="hl node w" style="animation-delay:1.5s" x="262" y="390" width="164" height="58" rx="8"/>
+<text class="m b" x="344" y="415">Reward</text>
+<text class="m s" x="344" y="435" style="font-size:14px">the move gets a score</text>
+<rect class="i" x="48" y="390" width="164" height="58" rx="8"/>
+<rect class="hl node w" style="animation-delay:2.8s" x="48" y="390" width="164" height="58" rx="8"/>
+<text class="m b" x="130" y="415">Network update</text>
+<text class="m s" x="130" y="435" style="font-size:14px">favors good moves</text>
+<text class="m v" x="237" y="374" style="font-size:15px">repeat</text>
+<path d="M446 290V448" stroke="#8f9bff" stroke-width="1.5"/>
+<g fill="#ffe23d"><circle cx="464" cy="293" r="3"/><circle cx="464" cy="343" r="3"/><circle cx="464" cy="393" r="3"/></g>
+<text class="t" x="478" y="298"><tspan class="b">Curriculum:</tspan> start easy, then get harder</text>
+<text class="s t" x="478" y="319">easy → medium → hard maps</text>
+<text class="t" x="478" y="348"><tspan class="b">Practice maps:</tspan> only the 75 training maps</text>
+<text class="s t" x="478" y="369">(+ mirrored/shuffled copies for variety)</text>
+<text class="t" x="478" y="398"><tspan class="b">Reward:</tspan> the competition's own cost</text>
+<text class="s t" x="478" y="419">(time, battery, distance, urgency)</text>
+<text class="s t" x="478" y="440">+ bonus for each point served</text>
+
+<!-- 4 -->
+<rect class="p" x="870" y="214" width="300" height="256" rx="10"/>
+<rect class="hl k" style="animation-delay:6.5s" x="870" y="214" width="300" height="256" rx="10"/>
+<circle cx="898" cy="241" r="12" fill="#7df6ff"/>
+<text class="n" x="898" y="246">4</text>
+<text class="h" x="920" y="247">Keep the best version</text>
+<text x="894" y="280">Every 10 updates, test the</text>
+<text x="894" y="303">drone on 30 validation maps</text>
+<text x="894" y="326">it did not practice on.</text>
+<path d="M910 385H1130" stroke="#8f9bff" stroke-width="2"/>
+<g fill="#2a12a8" stroke="#dfe5ff" stroke-width="1.5"><circle cx="910" cy="385" r="10"/><circle cx="965" cy="385" r="10"/><circle cx="1020" cy="385" r="10"/><circle cx="1130" cy="385" r="10"/></g>
+<circle cx="1075" cy="385" r="17" fill="#c9f73a"/><path d="M1067 385l6 6l10-11" fill="none" stroke="#1b0a78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s t" x="900" y="430">saved versions</text>
+<text class="m g b" x="1075" y="430">best</text>
+
+<!-- 5 inputs -->
+<text class="b t" x="30" y="511">What the drone knows</text>
+<rect class="p" x="30" y="522" width="260" height="60" rx="8"/>
+<rect class="p" x="30" y="594" width="260" height="60" rx="8"/>
+<rect class="p" x="30" y="666" width="260" height="60" rx="8"/>
+<g class="hl k" style="animation-delay:8.1s"><rect x="30" y="522" width="260" height="60" rx="8"/><rect x="30" y="594" width="260" height="60" rx="8"/><rect x="30" y="666" width="260" height="60" rx="8"/></g>
+<text class="b" x="46" y="547">LiDAR (distance sensor)</text>
+<text class="s t" x="46" y="569">32 rays + recent history</text>
+<text class="b" x="46" y="619">Drone state</text>
+<text class="s t" x="46" y="641">its own condition right now</text>
+<text class="b" x="46" y="691">6 delivery points</text>
+<text class="s t" x="46" y="713">the places waiting for help</text>
+
+<!-- 5 network -->
+<rect class="p" x="340" y="522" width="330" height="204" rx="10"/>
+<rect class="hl w" style="animation-delay:8.8s" x="340" y="522" width="330" height="204" rx="10"/>
+<circle cx="368" cy="549" r="12" fill="#ffe23d"/>
+<text class="n" x="368" y="554">5</text>
+<text class="h" x="390" y="555">Neural network <tspan class="s" font-weight="400">(the brain)</tspan></text>
+<rect class="i" x="358" y="564" width="294" height="58" rx="8"/>
+<rect class="hl w" style="animation-delay:9s" x="358" y="564" width="294" height="58" rx="8"/>
+<text class="v b t" x="374" y="588">Head 1: where to go</text>
+<text x="374" y="610">Which point next? (or wait)</text>
+<rect class="i" x="358" y="656" width="294" height="58" rx="8"/>
+<rect class="hl w" style="animation-delay:9.7s" x="358" y="656" width="294" height="58" rx="8"/>
+<text class="v b t" x="374" y="680">Head 2: how to fly there</text>
+<text x="374" y="702">Speed, turn, climb</text>
+<path class="a" d="M505 622V655"/>
+<text class="s t" x="517" y="644">chosen point</text>
+
+<!-- 6 -->
+<rect class="p" x="730" y="548" width="440" height="152" rx="10"/>
+<rect class="hl e" style="animation-delay:10.5s" x="730" y="548" width="440" height="152" rx="10"/>
+<circle cx="758" cy="575" r="12" fill="#c9f73a"/>
+<text class="n" x="758" y="580">6</text>
+<text class="h" x="780" y="581">Submission <tspan class="s" font-weight="400">(a small zip)</tspan></text>
+<text x="780" y="615"><tspan class="b">policy.pt</tspan>  the trained network</text>
+<text x="780" y="641"><tspan class="b">agent.py</tspan>  the code that runs it</text>
+<text class="g t" x="780" y="674">Ready to fly maps it has never seen</text>
+
+<!-- travelling dots -->
+<circle class="dot c" style="--x:125px;--y:0px;animation-delay:0.7s" cx="394" cy="133" r="5"/>
+<circle class="dot c" style="--x:0px;--y:18px;animation-delay:2.3s" cx="650" cy="187" r="5"/>
+<circle class="dot v" style="--x:46px;--y:0px;animation-delay:6s" cx="814" cy="342" r="5"/>
+<circle class="dot v" style="--x:0px;--y:22px;animation-delay:9.3s" cx="505" cy="625" r="5"/>
+<circle class="dot g" style="--x:46px;--y:0px;animation-delay:10.2s" cx="674" cy="624" r="5"/>
+<circle class="dot elbow c" style="animation-delay:7.4s" cx="1020" cy="470" r="5"/>
+<g class="dot c" style="--x:36px;--y:0px;animation-delay:8.5s"><circle cx="294" cy="552" r="5"/><circle cx="294" cy="624" r="5"/><circle cx="294" cy="696" r="5"/></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowMGQ2NTQxNy0zNDMzLTQ4YTYtYWYxOS02OWQ2MTExNzhkMGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGoTeDr76T6s7FDzEW4xgPgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNTZkNjEwOC01MWUyLTRhMWEtYmEyZC0yZjBlMDdiYzhjYjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoNRZhxEAEf7qV7/ppH/fxPgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg6DwQjw8oKwwHjC99+JhHJ+BallPyZO1+usiiSEsUEzSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHAREhYjZdYqBmEUe+RfRGkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH3NJEkEMAeIOB97cAg1EgWPuMKho44gmZCknkA11CsSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTvYZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjAwZDY1NDE3LTM0MzMtNDhhNi1hZjE5LTY5ZDYxMTE3OGQwYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM4ODFlNjkyLTYwMDktNDhlNi05MzA4LWY5YzQwMzdjMDlmM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDoPBCPDygrDAeML334mEcn4FqWU/Jk7X66yKJISxQTNKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmZiNWd9OSPZ6JU+5uelvKSUcU1NlAvQdxSOPSD26dQCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggMGXj+GTJtONMuRmT3oyR4i6lIiLaGMKO4tJe9l/EM590Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLZgz1A6piCDMbE/xVjKy4bZj2S17Qxmdfk3hGDEvtaqfEDtZhuXKK5d72YIkNjjAvqiMMMZesw74pDUY/3ZF2A=</c2pa:manifest></metadata></svg>
