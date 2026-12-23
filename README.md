@@ -1,119 +1,81 @@
-# HAICK26 Drone Rescue Run participant starter
+# HAICK26: Rescue Run Autonomous First-Aid Delivery Challenge
 
-Train a learned policy that chooses a pending rescue task (or HOLD) and directly
-controls drone speed, turn, and climb. Hand-coded heuristics and hybrid policies
-are prohibited. The starter includes the environment, interface adapter, and
-submission entry-point template; it does not prescribe a learning algorithm,
-framework, or model format.
+In this challenge, a drone has to deliver first aid to six points on a map full of buildings, with limited time
+and battery. This repository contains my solution: a neural network trained with reinforcement learning (PPO)
+that chooses where to go and how to fly there.
+![The trained drone serving all six points on a map it never saw](assets/flight.gif)
 
-## Setup
+*The submitted model on a hard map it never trained on, played 5x faster. Orange points are mandatory. The panel
+shows the network's decisions live.*
 
-Use Python 3.11, matching the evaluation image:
+## Results
+
+| On 25 maps never used in training | |
+|---|---|
+| Missions completed | **25 / 25** |
+| Delivery points served | **150 / 150** |
+| Collisions | **0** |
+| Mean score J (lower is better) | **0.1847** |
+
+J combines missed points, response time, battery, distance and urgency. A failed mission scores at least 1.25.
+
+## How it works
+
+![Workflow of the solution](assets/workflow.svg)
+
+1. **A fast simulator.** The official one runs about 100 steps/s, too slow for reinforcement learning. I ported
+   it to C: 270k–450k steps/s per core, checked step by step against the original with zero difference.
+2. **Learning by trial and error.** The network trains with PPO on a free Kaggle CPU notebook, from easy maps
+   to hard ones.
+3. **One network, two decisions.** One part chooses which point to visit next. The other sets speed, turn and
+   climb to get there.
+
+No flight or target-selection rules were written by hand.
+
+**What it learned on its own:** it climbs to the 25 m limit, flies over low buildings and steers around the tall
+ones. It served both mandatory points first on 23 of the 25 maps.
+
+The design choices, network, training details and limitations are in **[SOLUTION.md](SOLUTION.md)**.
+
+## Final ranking
+
+![Final private leaderboard of the Rescue Run challenge](assets/final-leaderboard.png)
+
+| Leaderboard | Rank | Raw score (J, lower is better) | Normalized (0–100) |
+|---|---|---|---|
+| Public (during the competition) | 8th | 0.1848 | 90.76 |
+| **Final (private seeds)** | **6th / 11** | **0.1791** | **91.04** |
+
+## Try it
+
+With Python 3.11, from the root of the repository:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
-python -m pip install --upgrade pip
 python -m pip install -e .
+python evaluate_local.py --agent-file submission/agent.py --seed-set sample
 ```
 
-The evaluation image includes CPU-only PyTorch 2.14.1, NumPy 2.2.6,
-Gymnasium 1.4.0, PyYAML 6.0.2, and Stable-Baselines3 2.9.2. Use only packages
-available in that image at evaluation time. The container has no network and
-cannot install packages; evaluation runs on CPU, one core, and 1 GB RAM.
+Expected output: `Mean J: 0.1847` and `Feasibility rate: 100.0%`. To train your own model, see
+[How to reproduce](SOLUTION.md#5-how-to-reproduce).
 
-## Gymnasium training API V2
+## Repository layout
 
-```python
-from rescue_run.env.gym_training_v2 import DroneRescueTrainingV2Env
+| Path | What it is |
+|---|---|
+| `submission/` | Exactly what I submitted: `agent.py` and `best_weights/policy.pt` |
+| `train/train_rl.py` | The training code (PPO, C simulator port, curriculum, validation) |
+| `train/rescue_run_train.ipynb` | The self-contained Kaggle notebook used to train and package the model |
+| `SOLUTION.md` | Technical explanation of the solution |
+| `README_ORGANIZERS.md` | The organizers' original starter-kit README (setup, API, rules) |
+| `rescue_run/`, `configs/`, `evaluate_local.py` | Organizers' simulator, configs and evaluator (unchanged) |
 
-env = DroneRescueTrainingV2Env(split="train")
-observation, info = env.reset(seed=123)
-observation, reward, terminated, truncated, info = env.step(env.action_space.sample())
-```
+## Credits
 
-The observation is 112 `float32` values. The action is 10 `float32` values:
-slots `0..5` select among six stable task IDs, slot `6` chooses HOLD, and
-slots `7..9` issue normalized speed, turn, and climb commands. The environment
-masks unavailable tasks. Gymnasium uses the five-return `step()` API.
-
-Physics and mission settings come from `configs/public_eval.yaml`; training
-reward settings come from `configs/training_reward_v2.yaml`. Ordinary
-collisions apply damage and continue the episode. Damage affects handling;
-destruction occurs at body damage `>= 1.0` or mean regional damage `>= 0.85`.
-Tasks are pending from mission start; activation time delays tension growth.
-The recovery supervisor is off by default.
-
-Run the API smoke check:
-
-```bash
-python scripts/smoke_test_gym_training_v2.py
-```
-
-Train with `split="train"`; use `split="val"` for public checkpoint selection.
-Train/validation maps are defined in `configs/splits.yaml`; additional public
-sample maps are in `configs/sample_seeds.json`. The organizer's live evaluation
-seeds are host-only and are not included in this starter.
-
-## Training and local evaluation
-
-Choose any learning approach compatible with the V2 observation and action
-spaces. Implement `Agent.load_policy()` in `agent.py` to load your trained
-model and return a callable mapping one V2 observation vector to one action
-vector. `TrainingV2ActionAdapter` converts between those vectors and the
-structured submission protocol; it does not choose targets or steer.
-
-Evaluate your agent on public maps:
-
-```bash
-python evaluate_local.py --seed-set sample
-python evaluate_local.py --seed-set val
-```
-
-Checkpoint selection on `val` is public validation. Final standings use the
-organizer's separate private seeds and Docker run. `evaluate_local.py` reports
-per-map feasibility and `J`, plus mean and standard deviation of `J`, completion
-count, and feasibility rate.
-
-## Submission ZIP
-
-Put `agent.py` at the ZIP root. You may put trained weights and their supporting
-files in a folder such as `best_weights/`, alongside any helper modules. Do not
-wrap the whole submission in another directory. In `agent.py`, resolve model
-paths relative to `Path(__file__).resolve().parent` so the loader finds files
-inside the extracted submission directory.
-
-```text
-submission.zip
-├── agent.py
-├── best_weights/
-│   ├── model.bin
-│   └── config.json
-└── helpers.py              # optional
-```
-
-Each `act(observation)` call must return a direct-control dictionary with a
-currently pending `task_id` or `None` for HOLD, plus `[speed, turn, climb]`
-values in `[-1, 1]`. The learned policy must own target selection and steering.
-`Agent(config)` must load/run its model on CPU.
-
-Only packages already in `rescue-run-participant:py311-control-v2` are
-available during evaluation. Network access and package installation are
-unavailable. Do not rely on GPU or files outside the ZIP.
-
-## Public and final evaluation
-
-After ingestion, the organizer evaluates each accepted submission on a
-host-only public live seed set. The public board shows the team's retained
-personal best. Lower mean `J` ranks better; equal
-means are resolved by higher feasibility, more completed executions, then
-team ID for stable unique ranks. Equal personal-best means prefer more
-completed executions, then higher feasibility. Failed executions are tracked
-separately from completed episodes with a valid poor score; a submission with
-no completed executions cannot replace the retained best.
-
-At closure, the organizer freezes each team's selected public-best ZIP and
-runs it on 24 private seeds. Those private scores determine the final board.
-The ingestion validator checks ZIP structure and `agent.py`; it cannot prove a
-policy is learned, so the learned-only rule also requires organizer compliance
-review. Do not include private seeds or organizer daemon files in this repo.
+This repository is a fork of the official
+[HAICK26 Rescue Run starter kit](https://github.com/SchoolofAI-Algiers/haick26-drone-rescue-run-starter) by
+**School of AI Algiers**, who created the challenge, the simulator and the evaluator. Their original README is
+kept in [README_ORGANIZERS.md](README_ORGANIZERS.md).
+ 
+My work is in `submission/`, `train/`, `assets/`, `README.md` and `SOLUTION.md`.
